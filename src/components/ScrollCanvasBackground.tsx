@@ -2,11 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 
 const TOTAL_FRAMES = 240;
 const LERP_FACTOR = 0.08; // Smooth interpolation factor
+// Frames come from the free jsDelivr CDN (repo github.com/pankruaJM/jmi-bg-frames, pinned to a commit) so they do not
+// use Render bandwidth. New frames: push them there and put the new commit here. Back to Render: '/bg-frames'.
+const FRAMES_BASE = 'https://cdn.jsdelivr.net/gh/pankruaJM/jmi-bg-frames@b78bf55';
 
 function getFrameUrl(index: number): string {
   // index is 1-based (001 to 240)
   const frameNum = Math.min(Math.max(index, 1), TOTAL_FRAMES);
-  return `/bg-frames/ezgif-frame-${String(frameNum).padStart(3, '0')}.webp`;
+  return `${FRAMES_BASE}/ezgif-frame-${String(frameNum).padStart(3, '0')}.webp`;
 }
 
 interface ScrollCanvasBackgroundProps {
