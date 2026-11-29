@@ -6,7 +6,7 @@ const LERP_FACTOR = 0.08; // Smooth interpolation factor
 function getFrameUrl(index: number): string {
   // index is 1-based (001 to 240)
   const frameNum = Math.min(Math.max(index, 1), TOTAL_FRAMES);
-  return `/bg-frames/ezgif-frame-${String(frameNum).padStart(3, '0')}.png`;
+  return `/bg-frames/ezgif-frame-${String(frameNum).padStart(3, '0')}.webp`;
 }
 
 interface ScrollCanvasBackgroundProps {
